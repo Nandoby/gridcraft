@@ -31,7 +31,7 @@ enum Operand {
 pub(crate) struct Criterion {
     op: Op,
     operand: Operand,
-    /// The criterion was a bare `==` (or empty cell text): matches blanks and empty strings.
+    /// The criterion was a bare `""` (or empty cell text): matches blanks and empty strings.
     bare_empty: bool,
 }
 
