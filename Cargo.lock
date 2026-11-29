@@ -1124,9 +1124,9 @@ checksum = "aedcfb3409746eddb02b9e19ebda1c3394f759a152e48ee875a0844d1b955484"
 
 [[package]]
 name = "fixedbitset"
-version = "0.5.7"
+version = "0.5.9"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "1d674e81391d1e1ab681a28d99df07927c6d4aa5b027d7da16ba32d1d21ecd99"
+checksum = "5905ec755cc8386d7928353e4d356d2be3e89e81e5ca01fe630a1ca4d08dc175"
 
 [[package]]
 name = "flate2"
@@ -1405,7 +1405,7 @@ dependencies = [
 
 [[package]]
 name = "gridcraft"
-version = "0.4.0"
+version = "0.3.0"
 dependencies = [
  "arboard",
  "eframe",
@@ -1422,7 +1422,7 @@ dependencies = [
 
 [[package]]
 name = "gridcraft-calc"
-version = "0.4.0"
+version = "0.3.0"
 dependencies = [
  "gridcraft-core",
  "gridcraft-formula",
@@ -1434,7 +1434,7 @@ dependencies = [
 
 [[package]]
 name = "gridcraft-chart"
-version = "0.4.0"
+version = "0.3.0"
 dependencies = [
  "gridcraft-calc",
  "gridcraft-core",
@@ -1445,7 +1445,7 @@ dependencies = [
 
 [[package]]
 name = "gridcraft-cli"
-version = "0.4.0"
+version = "0.3.0"
 dependencies = [
  "gridcraft-engine",
  "gridcraft-mcp",
@@ -1455,7 +1455,7 @@ dependencies = [
 
 [[package]]
 name = "gridcraft-core"
-version = "0.4.0"
+version = "0.3.0"
 dependencies = [
  "serde",
  "serde_json",
@@ -1464,7 +1464,7 @@ dependencies = [
 
 [[package]]
 name = "gridcraft-engine"
-version = "0.4.0"
+version = "0.3.0"
 dependencies = [
  "gridcraft-calc",
  "gridcraft-chart",
@@ -1485,7 +1485,7 @@ dependencies = [
 
 [[package]]
 name = "gridcraft-formula"
-version = "0.4.0"
+version = "0.3.0"
 dependencies = [
  "gridcraft-core",
  "serde",
@@ -1494,7 +1494,7 @@ dependencies = [
 
 [[package]]
 name = "gridcraft-functions"
-version = "0.4.0"
+version = "0.3.0"
 dependencies = [
  "gridcraft-core",
  "regex",
@@ -1502,7 +1502,7 @@ dependencies = [
 
 [[package]]
 name = "gridcraft-mcp"
-version = "0.4.0"
+version = "0.3.0"
 dependencies = [
  "gridcraft-engine",
  "log",
@@ -1511,7 +1511,7 @@ dependencies = [
 
 [[package]]
 name = "gridcraft-model"
-version = "0.4.0"
+version = "0.3.0"
 dependencies = [
  "gridcraft-core",
  "gridcraft-formula",
@@ -1522,18 +1522,18 @@ dependencies = [
 
 [[package]]
 name = "gridcraft-numfmt"
-version = "0.4.0"
+version = "0.3.0"
 dependencies = [
  "gridcraft-core",
 ]
 
 [[package]]
 name = "gridcraft-pdf"
-version = "0.4.0"
+version = "0.3.0"
 
 [[package]]
 name = "gridcraft-ui-egui"
-version = "0.4.0"
+version = "0.3.0"
 dependencies = [
  "egui",
  "egui_kittest",
@@ -1543,12 +1543,13 @@ dependencies = [
  "log",
  "serde",
  "serde_json",
+ "sys-locale",
  "toml",
 ]
 
 [[package]]
 name = "gridcraft-web"
-version = "0.4.0"
+version = "0.3.0"
 dependencies = [
  "eframe",
  "egui",
@@ -1565,7 +1566,7 @@ dependencies = [
 
 [[package]]
 name = "gridcraft-xlsx"
-version = "0.4.0"
+version = "0.3.0"
 dependencies = [
  "gridcraft-core",
  "gridcraft-formula",
@@ -3242,6 +3243,15 @@ dependencies = [
 ]
 
 [[package]]
+name = "sys-locale"
+version = "0.3.2"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "8eab9a99a024a169fe8a903cf9d4a3b3601109bcc13bd9e3c6fff259138626c4"
+dependencies = [
+ "libc",
+]
+
+[[package]]
 name = "tempfile"
 version = "3.27.0"
 source = "registry+https://github.com/rust-lang/crates.io-index"
@@ -4289,9 +4299,9 @@ checksum = "1ebf944e87a7c253233ad6766e082e3cd714b5d03812acc24c318f549614536e"
 
 [[package]]
 name = "wl-clipboard-rs"
-version = "0.9.4"
+version = "0.9.5"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "4d7888ccd4896447b2d14d3a9350a85df2aeb6f181e2e7a31349d104ac46cac1"
+checksum = "959c7ac3b8afde864f7a7448ac16f29b2b83350b7eccbf77fb781c3999aa6848"
 dependencies = [
  "libc",
  "log",
@@ -4370,7 +4380,7 @@ checksum = "e450f9b2ed1dff33c94c12589a87338689467b9c4f5d8a5710bd09a847d2c8a7"
 
 [[package]]
 name = "xtask"
-version = "0.4.0"
+version = "0.3.0"
 dependencies = [
  "gridcraft-engine",
  "serde_json",
