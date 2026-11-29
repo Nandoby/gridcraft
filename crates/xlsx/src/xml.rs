@@ -371,7 +371,7 @@ mod tests {
             n += 1;
             Ok(())
         })
-            .unwrap();
+        .unwrap();
         assert_eq!(n, 2);
         assert_eq!(root.children.len(), 1);
     }
