@@ -1,4 +1,4 @@
-//! GridCraft file formats: XLSX (transitional and strict) and CSV import/export, plus XLSB and ODS data import.
+//! GridCraft file formats: XLSX (Office Open XML SpreadsheetML, transitional and strict) and CSV.
 //!
 //! Clean-room implementation from ECMA-376 / ISO/IEC 29500 and observed behaviour. All entry
 //! points work on byte slices (no file system access), so the crate builds for WebAssembly.
@@ -14,7 +14,6 @@ mod chart;
 mod csv;
 mod drawing;
 mod fmla;
-mod ods;
 mod package;
 mod pivot;
 mod read;
@@ -24,7 +23,6 @@ mod styles;
 mod tables;
 mod theme;
 mod write;
-mod xlsb;
 mod xml;
 
 #[cfg(test)]
@@ -34,8 +32,6 @@ use gridcraft_core::DateSystem;
 use gridcraft_model::Workbook;
 
 pub use csv::{read_csv, write_csv};
-pub use ods::read_ods;
-pub use xlsb::read_xlsb;
 
 /// Errors from reading or writing files.
 #[derive(Debug, thiserror::Error)]
@@ -96,22 +92,19 @@ impl Default for CsvOptions {
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
 pub enum Format {
     Xlsx,
-    Xlsb,
-    Ods,
     Csv,
+    Encrypted,
     Unknown,
 }
 
-/// Guesses the format from content: ODS mimetype, XLSB package content types, other ZIP packages as XLSX, text as CSV.
+/// Guesses the format from the first bytes: a zip package is XLSX, text is CSV.
 pub fn sniff(bytes: &[u8]) -> Format {
     if bytes.starts_with(b"PK\x03\x04") || bytes.starts_with(b"PK\x05\x06") || bytes.starts_with(b"PK\x07\x08") {
-        return if ods::has_mimetype(bytes) {
-            Format::Ods
-        } else if xlsb::is_xlsb(bytes) {
-            Format::Xlsb
-        } else {
-            Format::Xlsx
-        };
+        return Format::Xlsx;
+    }
+    // CFB/OLE2 compound file: Excel password-protected files.
+    if bytes.starts_with(&[0xD0, 0xCF, 0x11, 0xE0, 0xA1, 0xB1, 0x1A, 0xE1]) {
+        return Format::Encrypted;
     }
     if bytes.starts_with(&[0xFF, 0xFE]) || bytes.starts_with(&[0xFE, 0xFF]) || bytes.starts_with(&[0xEF, 0xBB, 0xBF]) {
         return Format::Csv;
