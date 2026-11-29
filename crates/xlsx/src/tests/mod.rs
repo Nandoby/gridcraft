@@ -3,10 +3,9 @@
 mod csv_tests;
 mod fixtures;
 mod malformed;
-mod ods_tests;
 mod pivot_tests;
 mod roundtrip;
-mod xlsb_tests;
+mod smooth_roundtrip;
 
 use std::io::Write;
 
