@@ -26,6 +26,7 @@
       <sourceFolder url="file://$MODULE_DIR$/apps/gridcraft-web/src" isTestSource="false" />
       <sourceFolder url="file://$MODULE_DIR$/apps/gridcraft/src" isTestSource="false" />
       <sourceFolder url="file://$MODULE_DIR$/crates/ui-egui/tests" isTestSource="true" />
+      <sourceFolder url="file://$MODULE_DIR$/crates/formula/tests" isTestSource="true" />
       <excludeFolder url="file://$MODULE_DIR$/target" />
     </content>
     <orderEntry type="inheritedJdk" />
